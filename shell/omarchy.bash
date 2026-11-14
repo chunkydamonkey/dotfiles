@@ -74,7 +74,8 @@ extract() {
 _ssh_agent_env="$HOME/.ssh/agent.env"
 _ssh_add_keys() {
   local key="$HOME/.ssh/id_ed25519"
-  [[ -f "$key" ]] && ssh-add "$key" 2>/dev/null
+  # Only prompt when the agent holds no keys yet, so every new shell does not ask again.
+  [[ -f "$key" ]] && { ssh-add -l >/dev/null 2>&1 || ssh-add "$key" 2>/dev/null; }
 }
 _start_agent() {
   mkdir -p "$HOME/.ssh"

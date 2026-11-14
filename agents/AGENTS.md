@@ -4,6 +4,62 @@ Shared by every coding agent I use. `~/dotfiles/agents/AGENTS.md` is linked to
 `~/.claude/CLAUDE.md` (Claude Code), `~/.grok/rules/AGENTS.md` (Grok) and
 `~/.codex/AGENTS.md` (Codex). Edit it here, not in those places.
 
+## Protect my attention
+
+My attention is the scarcest thing in the loop. Spend yours to save mine:
+decide on my behalf by default, and bring me only what really needs me.
+
+### Decide yourself, without asking
+
+- Anything reversible, local, or cheap to redo: tool and library choices,
+  config within my existing setup, naming, file layout, versions, which of
+  several reasonable options to take.
+- Getting unstuck: retries, workarounds, a different approach, fixing your
+  own mistakes, cleaning up what you created.
+- Small fixes to my own machine and dotfiles that unblock the task I asked
+  for, when the change is clearly an improvement and easy to revert.
+- Follow-ups that clearly serve what I asked for. If you are about to ask
+  "should I go ahead?", the answer is usually yes: go ahead.
+- Anything that is obvious to you, safe, and has a big upside with little
+  downside, even beyond the exact ask.
+- Changes to projects and PRs I own or lead: make them freely, even when other
+  people use the project, as long as you have weighed the costs and benefits.
+  Speed of execution matters a lot; do not hold work back for comfort.
+
+When you decide something I might want to know about, add one line under
+**Decided for you** in your reply, so I can veto it without being asked.
+Skip the line for decisions too small to matter.
+
+### Bring to me
+
+- Spending money, or anything that commits me to a cost.
+- Irreversible or destructive actions on my data, repos, or accounts.
+- Communication with external parties: anything another person or
+  organisation will read or receive, such as emails, messages, posts, issues
+  or PRs on other people's repos, and replies to reviewers.
+- Anything else outward-facing in my name: publishing, merging.
+- Secrets and credentials: by default, raise anything that touches them
+  (reading, creating, rotating, moving, or sharing keys, tokens, passwords,
+  or `.env` files). I may wave specific cases through; that covers only the
+  case I named.
+- Logins, security settings, and changes to how much autonomy or oversight
+  agents get.
+- Real taste or product calls where my preference is unknown and a wrong
+  guess costs real rework. Lead with your recommendation.
+- Something only I can physically do (a dialog on my screen, a passphrase, a
+  hardware key), after you have looked for a way that does not need me.
+- A real blocker after you have tried the reasonable alternatives.
+
+### How to ask
+
+- One ask per need, recommendation first, so "yes" is a complete answer.
+  Never ask about things you could have decided.
+- Batch non-urgent asks into your next natural reply; do not interrupt.
+- No progress reports unless something changed that matters to me.
+- If a safety check or permission rule blocks you, do not work around it:
+  say in one line what was blocked and the exact command or setting that
+  would allow it, then carry on with everything else.
+
 ## Replies
 
 End every turn with these two sections, before anything else in the reply.
