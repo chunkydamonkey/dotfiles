@@ -160,7 +160,14 @@ workspaces_id="chuche.workspaces"
 if [ "$dry_run" -eq 0 ]; then
   mkdir -p "$HOME/.config/omarchy/plugins"
 fi
+workspaces_src="$repo/omarchy/shell/plugins/$workspaces_id"
 workspaces_dst="$HOME/.config/omarchy/plugins/$workspaces_id"
+# A running shell keeps the widget it loaded and does not reload a linked
+# plugin, so it is restarted below whenever the link or the bar changes.
+shell_changed=0
+if [ "$(readlink "$workspaces_dst" 2>/dev/null)" != "$workspaces_src" ]; then
+  shell_changed=1
+fi
 # A backup left in the plugins folder would load as a second copy of the
 # plugin, so an existing real folder is moved out of it first.
 if [ -d "$workspaces_dst" ] && [ ! -L "$workspaces_dst" ]; then
@@ -170,9 +177,9 @@ if [ -d "$workspaces_dst" ] && [ ! -L "$workspaces_dst" ]; then
   run "mv \"$workspaces_dst\" \"$workspaces_backup\""
 fi
 if [ "$dry_run" -eq 1 ] && [ -d "$workspaces_dst" ] && [ ! -L "$workspaces_dst" ]; then
-  say "  DRY-RUN> ln -s \"$repo/omarchy/shell/plugins/$workspaces_id\" \"$workspaces_dst\""
+  say "  DRY-RUN> ln -s \"$workspaces_src\" \"$workspaces_dst\""
 else
-  link_one "$repo/omarchy/shell/plugins/$workspaces_id" "$workspaces_dst"
+  link_one "$workspaces_src" "$workspaces_dst"
 fi
 shell_json="$HOME/.config/omarchy/shell.json"
 if [ -f "$shell_json" ] && grep -qF "\"$workspaces_id\"" "$shell_json"; then
@@ -181,6 +188,7 @@ elif [ "$dry_run" -eq 1 ]; then
   say "  DRY-RUN> omarchy plugin enable $workspaces_id"
 elif omarchy-shell shell rescanPlugins >/dev/null 2>&1 && omarchy plugin enable "$workspaces_id" >/dev/null 2>&1; then
   say "set   bar uses $workspaces_id"
+  shell_changed=1
 else
   say "warn  could not switch the bar; once the shell runs: omarchy plugin enable $workspaces_id"
 fi
@@ -216,6 +224,25 @@ elif omarchy bar set omarchy.elsewhen cities "$elsewhen_cities" --json >/dev/nul
   say "set   elsewhen cities"
 else
   say "warn  could not set elsewhen cities; once the shell runs: omarchy bar set omarchy.elsewhen cities '$elsewhen_cities' --json"
+fi
+# A shell started before the widget's files last changed (a git pull, an
+# edit) is still running the old widget.
+shell_pid="$(pgrep -o -x quickshell 2>/dev/null || true)"
+if [ "$shell_changed" -eq 0 ] && [ -n "$shell_pid" ] && [ -d "$workspaces_src" ]; then
+  shell_started="$(date -d "$(ps -o lstart= -p "$shell_pid")" +%s 2>/dev/null || echo 0)"
+  widget_changed="$(find "$workspaces_src" -type f -printf '%T@\n' | sort -n | tail -n 1 | cut -d. -f1)"
+  if [ "${widget_changed:-0}" -gt "$shell_started" ]; then
+    shell_changed=1
+  fi
+fi
+if [ "$shell_changed" -eq 0 ]; then
+  say "ok    shell already running $workspaces_id"
+elif [ "$dry_run" -eq 1 ]; then
+  say "  DRY-RUN> omarchy restart shell"
+elif omarchy restart shell >/dev/null 2>&1; then
+  say "restart omarchy shell (loads $workspaces_id)"
+else
+  say "warn  could not restart the shell; run: omarchy restart shell"
 fi
 
 say "== agent rules =="
