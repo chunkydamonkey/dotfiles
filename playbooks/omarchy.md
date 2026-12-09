@@ -19,6 +19,7 @@ Use this when `/etc/os-release` has `ID=omarchy`. Run `./setup.sh`. It dispatche
 - Set Google Chrome as default browser (`google-chrome.desktop`) via `xdg-settings` / `omarchy default browser chrome`.
 - Link `omarchy/hypr/bindings.lua` and `omarchy/hypr/input.lua` into `~/.config/hypr/` (vim-style Super+h/j/k/l focus and swap, Windows-style recent Super+Tab and Alt+Tab, Alt+M full width, Super+E or a three-finger swipe up for an even grid of the workspace's windows (swipe down undoes it), Alt+Tab un-maximizing while Alt is held, Alt+` as a second full-width key, Super+Ctrl+Return for herdr in foot, three-finger workspace swipe). After `omarchy refresh hyprland`, re-run `omarchy/install.sh` so the links come back.
 - Link `omarchy/shell/plugins/chuche.workspaces` into `~/.config/omarchy/plugins/` and switch the bar to it with `omarchy plugin enable chuche.workspaces`. It shows an icon per window beside each workspace number and underlines the focused workspace, with a thicker stretch under the focused window. After `omarchy refresh shell`, re-run `omarchy/install.sh`. Edits to the widget need `omarchy restart shell` to show.
+- Set the bar clock format to `dddd yyyy-MM-dd h:mm AP` (`omarchy bar set omarchy.clock format`), bar background to `none` (`omarchy bar background none`), and `omarchy.elsewhen` cities to Sydney, Los Angeles, New York, London, and Dubai (`omarchy bar set omarchy.elsewhen cities ... --json`). After `omarchy refresh shell`, re-run `omarchy/install.sh`.
 
 ## Ask first
 
@@ -54,5 +55,6 @@ If `gh auth status` fails, stop after the safe linker and tell the user to run `
 - `xdg-terminal-exec --print-id` prints `org.wezfurlong.wezterm.desktop`.
 - `omarchy-cmd-default-browser` (or `xdg-settings get default-web-browser`) prints `google-chrome.desktop`.
 - `readlink ~/.config/hypr/bindings.lua` and `input.lua` point at the repo `omarchy/hypr/` files.
+- `omarchy bar get omarchy.clock format` prints `dddd yyyy-MM-dd h:mm AP`, `omarchy bar background` prints `none`, and `omarchy bar get omarchy.elsewhen cities` lists Sydney, Los Angeles, New York, London, and Dubai.
 - `readlink ~/.config/nvim` points at the repo only when `--nvim` was passed.
 - `gh auth status` succeeds before `~/agent-skills` is expected.

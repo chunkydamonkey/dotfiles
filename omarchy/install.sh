@@ -184,6 +184,39 @@ elif omarchy-shell shell rescanPlugins >/dev/null 2>&1 && omarchy plugin enable 
 else
   say "warn  could not switch the bar; once the shell runs: omarchy plugin enable $workspaces_id"
 fi
+clock_format="dddd yyyy-MM-dd h:mm AP"
+current_clock_format="$(omarchy bar get omarchy.clock format 2>/dev/null || true)"
+if [ "$current_clock_format" = "$clock_format" ]; then
+  say "ok    clock format is \"$clock_format\""
+elif [ "$dry_run" -eq 1 ]; then
+  say "  DRY-RUN> omarchy bar set omarchy.clock format \"$clock_format\""
+elif omarchy bar set omarchy.clock format "$clock_format" >/dev/null 2>&1; then
+  say "set   clock format to \"$clock_format\""
+else
+  say "warn  could not set clock format; once the shell runs: omarchy bar set omarchy.clock format \"$clock_format\""
+fi
+bar_background="none"
+current_bar_background="$(omarchy bar background 2>/dev/null || true)"
+if [ "$current_bar_background" = "$bar_background" ]; then
+  say "ok    bar background is $bar_background"
+elif [ "$dry_run" -eq 1 ]; then
+  say "  DRY-RUN> omarchy bar background $bar_background"
+elif omarchy bar background "$bar_background" >/dev/null 2>&1; then
+  say "set   bar background to $bar_background"
+else
+  say "warn  could not set bar background; once the shell runs: omarchy bar background $bar_background"
+fi
+elsewhen_cities='[{"name":"Sydney","zone":"Australia/Sydney"},{"name":"Los Angeles","zone":"America/Los_Angeles"},{"name":"New York","zone":"America/New_York"},{"name":"London","zone":"Europe/London"},{"name":"Dubai","zone":"Asia/Dubai"}]'
+current_elsewhen_cities="$(omarchy bar get omarchy.elsewhen cities 2>/dev/null | jq -cS . 2>/dev/null || true)"
+if [ "$current_elsewhen_cities" = "$elsewhen_cities" ]; then
+  say "ok    elsewhen cities are set"
+elif [ "$dry_run" -eq 1 ]; then
+  say "  DRY-RUN> omarchy bar set omarchy.elsewhen cities '$elsewhen_cities' --json"
+elif omarchy bar set omarchy.elsewhen cities "$elsewhen_cities" --json >/dev/null 2>&1; then
+  say "set   elsewhen cities"
+else
+  say "warn  could not set elsewhen cities; once the shell runs: omarchy bar set omarchy.elsewhen cities '$elsewhen_cities' --json"
+fi
 
 say "== agent rules =="
 # One rules file for every coding agent: Claude Code, Grok, Codex.
