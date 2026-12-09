@@ -23,9 +23,8 @@ o.rebind("SUPER + J", "Focus on below window", hl.dsp.focus({ direction = "d" })
 o.rebind("SUPER + K", "Focus on above window", hl.dsp.focus({ direction = "u" }))
 o.rebind("SUPER + L", "Focus on right window", hl.dsp.focus({ direction = "r" }))
 
--- ALT + M and ALT + `: full width (same as SUPER + ALT + F), next to ALT + TAB.
+-- ALT + `: full width (same as SUPER + ALT + F), next to ALT + TAB.
 -- SUPER + M keeps Omarchy's minimize to the dock.
-o.bind("ALT + M", "Full width", hl.dsp.window.fullscreen({ mode = "maximized" }))
 o.bind("ALT + grave", "Full width", hl.dsp.window.fullscreen({ mode = "maximized" }))
 
 -- SUPER + CTRL + RETURN: herdr in foot, Omarchy's stock terminal, rather than
@@ -361,7 +360,7 @@ local function grid_on(id)
       col = (i - 1) % cols,
       in_row = math.min(cols, count - row * cols),
     })
-    -- A maximized (ALT + M) or fullscreen window would cover the grid.
+    -- A maximized (ALT + `) or fullscreen window would cover the grid.
     if (window.fullscreen or 0) ~= 0 then
       local mode = window.fullscreen == 1 and "maximized" or "fullscreen"
       hl.dispatch(hl.dsp.window.fullscreen({ mode = mode, action = "unset", window = target }))
@@ -451,24 +450,6 @@ end
 -- Reachable from `hyprctl repl 'o.grid_toggle()'` to test without the key.
 o.grid_toggle = grid_toggle
 o.bind("SUPER + E", "Even grid of the workspace's windows (toggle)", grid_toggle)
--- Three-finger swipe up shows the grid and swipe down puts the windows back,
--- once the swipe finishes. Each does nothing when there is nothing to do.
-local function grid_show()
-  local workspace = hl.get_active_workspace()
-  if workspace and not is_gridded(workspace.id) then
-    grid_on(workspace.id)
-  end
-end
-
-local function grid_hide()
-  local workspace = hl.get_active_workspace()
-  if workspace and is_gridded(workspace.id) then
-    grid_off(workspace.id)
-  end
-end
-
-hl.gesture({ fingers = 3, direction = "up", action = { finish = grid_show } })
-hl.gesture({ fingers = 3, direction = "down", action = { finish = grid_hide } })
 
 local win_mru = {}
 local win_cycling = false
