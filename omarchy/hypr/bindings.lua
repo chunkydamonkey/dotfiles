@@ -59,6 +59,28 @@ if o.dictation_installed and o.dictation_installed() then
   o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
 end
 
+-- Hyprland 0.57 usually skips the modifier's release binding once TAB was
+-- pressed and released during the hold, so a cycle never ended and the next
+-- tap kept stepping (1 -> 2 -> 3) instead of flipping back. While a cycle is
+-- open, poll whether the modifier is still held and end the cycle when it is
+-- not. The release bindings below stay as a faster path; finishing is
+-- idempotent.
+local function finish_on_release(keys, is_cycling, finish)
+  local function poll()
+    if not is_cycling() then
+      return
+    end
+    for _, key in ipairs(keys) do
+      if hl.is_key_down(key) then
+        hl.timer(poll, { type = "oneshot", timeout = 40 })
+        return
+      end
+    end
+    finish()
+  end
+  hl.timer(poll, { type = "oneshot", timeout = 40 })
+end
+
 -- Windows-style MRU switching for Workspaces (SUPER + TAB) and Windows (ALT + TAB):
 --   * Quick tap (press & release): toggles back and forth between the 2 most recent.
 --   * Hold modifier + press TAB multiple times: steps through the full MRU list
@@ -171,6 +193,8 @@ local function build_ws_cycle_list(mon)
   return list
 end
 
+local finish_ws_cycle
+
 local function step_workspace(step)
   local mon = hl.get_active_monitor()
   if not mon then
@@ -182,6 +206,11 @@ local function step_workspace(step)
     ws_cycle_mon = mon.name
     ws_cycle_index = 1
     ws_cycling = true
+    finish_on_release({ "Super_L", "Super_R" }, function()
+      return ws_cycling
+    end, function()
+      finish_ws_cycle()
+    end)
   end
 
   if #ws_cycle_list < 2 then
@@ -194,7 +223,7 @@ local function step_workspace(step)
   hl.dispatch(hl.dsp.focus({ workspace = tostring(target_id) }))
 end
 
-local function finish_ws_cycle()
+function finish_ws_cycle()
   if not ws_cycling then
     return
   end
@@ -544,6 +573,8 @@ local function build_win_cycle_list(ws_id)
   return list
 end
 
+local finish_win_cycle
+
 local function step_window(step)
   local ws = hl.get_active_workspace()
   if not ws then
@@ -555,6 +586,11 @@ local function step_window(step)
     win_cycle_ws = ws.id
     win_cycle_index = 1
     win_cycling = true
+    finish_on_release({ "Alt_L", "Alt_R" }, function()
+      return win_cycling
+    end, function()
+      finish_win_cycle()
+    end)
     win_cycle_cover = nil
     if #win_cycle_list >= 2 and not is_gridded(ws.id) then
       for _, window in ipairs(hl.get_workspace_windows(tostring(ws.id))) do
@@ -577,7 +613,7 @@ local function step_window(step)
   hl.dispatch(hl.dsp.window.bring_to_top())
 end
 
-local function finish_win_cycle()
+function finish_win_cycle()
   if not win_cycling then
     return
   end
