@@ -56,5 +56,7 @@ If `gh auth status` fails, stop after the safe linker and tell the user to run `
 - `omarchy-cmd-default-browser` (or `xdg-settings get default-web-browser`) prints `google-chrome.desktop`.
 - `readlink ~/.config/hypr/bindings.lua` and `input.lua` point at the repo `omarchy/hypr/` files.
 - `omarchy bar get omarchy.clock format` prints `dddd yyyy-MM-dd h:mm AP`, `omarchy bar background` prints `none`, and `omarchy bar get omarchy.elsewhen cities` lists Sydney, Los Angeles, New York, London, and Dubai.
+- `readlink ~/.config/omarchy/plugins/chuche.workspaces` points at the repo `omarchy/shell/plugins/chuche.workspaces`, and `~/.config/omarchy/shell.json` lists `chuche.workspaces`.
+- The bar shows an app icon beside each workspace number and underlines the active workspace. If it does not, run `omarchy restart shell`: a shell that was already running keeps the widget it loaded.
 - `readlink ~/.config/nvim` points at the repo only when `--nvim` was passed.
 - `gh auth status` succeeds before `~/agent-skills` is expected.

@@ -17,6 +17,8 @@ Install Grok, then tell it:
 
 > Follow https://github.com/chunkydamonkey/dotfiles/blob/main/.grok/skills/setup-env/SKILL.md
 
+Any other agent (Claude Code, Codex): have it follow [`playbooks/omarchy.md`](playbooks/omarchy.md), which lists what to change and how to verify it.
+
 Or run it yourself after a clone:
 
 ```bash
@@ -187,7 +189,7 @@ dotfiles/
 │   │   ├── bindings.lua  # → ~/.config/hypr/bindings.lua (vim focus/swap, recent Tab)
 │   │   └── input.lua     # → ~/.config/hypr/input.lua (3-finger workspace swipe)
 │   └── shell/plugins/
-│       └── chuche.workspaces/  # → ~/.config/omarchy/plugins/ (app icons on workspaces)
+│       └── chuche.workspaces/  # → ~/.config/omarchy/plugins/ (app icons, underline on active workspace)
 ├── ubuntu/
 │   ├── bootstrap.sh         # guts of setup.sh
 │   ├── install-tailscale.sh # always-on Tailscale (skipped on WSL)
