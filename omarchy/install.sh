@@ -232,6 +232,10 @@ link_one "$repo/wezterm" "$HOME/.config/wezterm"
 if [ "$dry_run" -eq 0 ]; then
   mkdir -p "$HOME/.local/share/applications"
 fi
+if [ "$dry_run" -eq 0 ]; then
+  mkdir -p "$HOME/.local/bin"
+fi
+link_one "$repo/omarchy/wezterm-start" "$HOME/.local/bin/wezterm-start"
 link_one "$repo/omarchy/org.wezfurlong.wezterm.desktop" \
   "$HOME/.local/share/applications/org.wezfurlong.wezterm.desktop"
 desktop_id="org.wezfurlong.wezterm.desktop"

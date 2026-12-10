@@ -1,0 +1,33 @@
+#!/bin/bash
+# Starts WezTerm from org.wezfurlong.wezterm.desktop.
+#
+# The window class defaults to "wezterm" so Omarchy's terminal window rule
+# matches it. Launchers that need their own window (the agent, "Diagnose with
+# AI" on a crash toast) make xdg-terminal-exec append --class <app-id>, and
+# `wezterm start` refuses --class given twice, so the window never opened.
+# Keep the last --class given; everything from -- on is the command to run.
+
+class=wezterm
+args=()
+while (($#)); do
+  case $1 in
+    --class)
+      class=${2:-$class}
+      shift
+      (($#)) && shift
+      ;;
+    --class=*)
+      class=${1#--class=}
+      shift
+      ;;
+    --)
+      break
+      ;;
+    *)
+      args+=("$1")
+      shift
+      ;;
+  esac
+done
+
+exec wezterm start --class "$class" "${args[@]}" "$@"

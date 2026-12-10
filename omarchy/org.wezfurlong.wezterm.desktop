@@ -2,10 +2,12 @@
 Name=WezTerm
 GenericName=Terminal
 Comment=A GPU-accelerated cross-platform terminal emulator
-TryExec=wezterm
-# --class wezterm matches Omarchy's terminal window rule. xdg-terminal-exec
-# may append another --class when Omarchy asks for a specific app id.
-Exec=wezterm start --class wezterm
+# wezterm-start (omarchy/wezterm-start in the dotfiles) gives the window class
+# "wezterm" to match Omarchy's terminal window rule, and swaps it for the app
+# id xdg-terminal-exec appends when Omarchy asks for one: wezterm itself
+# refuses --class given twice.
+TryExec=wezterm-start
+Exec=wezterm-start
 Icon=org.wezfurlong.wezterm
 Terminal=false
 Type=Application
