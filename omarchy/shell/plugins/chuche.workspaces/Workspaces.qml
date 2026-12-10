@@ -113,6 +113,21 @@ BarWidget {
     }
   }
 
+  // Clicking an app icon brings that window up maximized, from any workspace
+  // or monitor. Clicking the icon of the window that already has focus puts it
+  // back to its normal size.
+  function showWindow(address, focused) {
+    if (!root.bar || !address) return
+    var target = "window = \"address:" + address + "\""
+    if (focused) {
+      root.dispatch("hl.dsp.window.fullscreen({ mode = \"maximized\", action = \"toggle\", " + target + " })")
+      return
+    }
+    root.bar.run("hyprctl dispatch " + Util.shellQuote("hl.dsp.focus({ " + target + " })")
+      + " >/dev/null && hyprctl dispatch "
+      + Util.shellQuote("hl.dsp.window.fullscreen({ mode = \"maximized\", action = \"set\", " + target + " })"))
+  }
+
   // A wheel notch moves one entry along the row, and a touchpad adds up its
   // smaller deltas until they make a notch's worth.
   property real wheelAccumulator: 0
@@ -353,6 +368,15 @@ BarWidget {
                 y: slotItem.height - Style.space(2) - height + 0.5 - icons.y - appIcon.y
                 color: Commons.Color.accent
               }
+
+              // A slightly larger hit area than the 14 px icon, so it is easy to click.
+              MouseArea {
+                anchors.fill: parent
+                anchors.margins: -Style.space(1)
+                cursorShape: Qt.PointingHandCursor
+                onClicked: root.showWindow(appIcon.modelData.address, appIcon.focusedApp)
+                onWheel: function(wheel) { root.scrollWorkspaces(wheel.angleDelta.y) }
+              }
             }
           }
         }
@@ -371,13 +395,6 @@ BarWidget {
           color: Commons.Color.accent
         }
 
-        MouseArea {
-          anchors.fill: icons
-          enabled: icons.visible
-          cursorShape: Qt.PointingHandCursor
-          onClicked: if (!slotItem.shown) root.focusWorkspace(slotItem.modelData)
-          onWheel: function(wheel) { root.scrollWorkspaces(wheel.angleDelta.y) }
-        }
       }
     }
   }
