@@ -70,6 +70,36 @@ extract() {
   done
 }
 
+# ── WezTerm DECSTBM workaround for Bubble Tea v2 / Ultraviolet TUIs ──────────
+# WezTerm ignores DECSTBM with an empty trailing parameter (CSI ; r), leaving
+# scroll regions stuck after scroll-optimized updates (wezterm/wezterm#8353).
+# Wrap interactive agy sessions inside WezTerm through wezterm-decstbm-fix.
+# Defined above ssh-add so Ctrl+C on an SSH passphrase prompt still keeps it.
+agy() {
+  local bin fix arg
+  bin="$(type -P agy)" || { command agy "$@"; return; }
+  fix="$HOME/.local/bin/wezterm-decstbm-fix"
+  if [[ -t 0 && -t 1 && -x "$fix" && -z "${TMUX:-}" && ( -n "${WEZTERM_EXECUTABLE:-}" || "${TERM_PROGRAM:-}" == "WezTerm" ) ]]; then
+    case "${1:-}" in
+      acp|update|install|help)
+        command "$bin" "$@"
+        return
+        ;;
+    esac
+    for arg in "$@"; do
+      case "$arg" in
+        -p|--print|-h|--help|--version)
+          command "$bin" "$@"
+          return
+          ;;
+      esac
+    done
+    "$fix" "$bin" "$@"
+  else
+    command "$bin" "$@"
+  fi
+}
+
 # ed25519 only. A missing key must not hang the shell.
 _ssh_agent_env="$HOME/.ssh/agent.env"
 _ssh_add_keys() {
