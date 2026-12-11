@@ -651,3 +651,25 @@ o.rebind("ALT + SHIFT + TAB", "Focus on previous window (MRU)", function()
   step_window(-1)
 end)
 
+
+-- Move the active window to the previous/next workspace on this monitor and
+-- follow it. Stops at slots 1 and 10. Replaces Omarchy's group prev/next.
+local function move_window_step(step)
+  local ws = hl.get_active_workspace()
+  if not ws or ws.special or ws.id <= 0 then
+    return
+  end
+  local slots = o.workspaces.slots
+  local slot = (ws.id - 1) % slots + 1 + step
+  if slot < 1 or slot > slots then
+    return
+  end
+  o.workspaces.move_window(slot)()
+end
+
+o.rebind("SUPER + CTRL + LEFT", "Move window to previous workspace", function()
+  move_window_step(-1)
+end)
+o.rebind("SUPER + CTRL + RIGHT", "Move window to next workspace", function()
+  move_window_step(1)
+end)
