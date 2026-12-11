@@ -118,14 +118,25 @@ BarWidget {
   // back to its normal size.
   function showWindow(address, focused) {
     if (!root.bar || !address) return
-    var target = "window = \"address:" + address + "\""
+    // Quickshell keeps the address as Hyprland's events spell it, without the
+    // 0x that Hyprland needs to find the window.
+    var hex = String(address)
+    if (hex.indexOf("0x") !== 0) hex = "0x" + hex
+    var target = "window = \"address:" + hex + "\""
+    console.log("chuche.workspaces: show window", hex, focused ? "(restore)" : "(maximize)")
     if (focused) {
       root.dispatch("hl.dsp.window.fullscreen({ mode = \"maximized\", action = \"toggle\", " + target + " })")
       return
     }
-    root.bar.run("hyprctl dispatch " + Util.shellQuote("hl.dsp.focus({ " + target + " })")
-      + " >/dev/null && hyprctl dispatch "
-      + Util.shellQuote("hl.dsp.window.fullscreen({ mode = \"maximized\", action = \"set\", " + target + " })"))
+    // Focusing a window warps the pointer to its middle. The pointer is on the
+    // bar, where it was clicked, so keep it there: warping is off just for this
+    // focus and maximize, and back to the user's settings straight after.
+    var lua = "local nw, ww = hl.get_config('cursor.no_warps'), hl.get_config('cursor.warp_on_change_workspace'); "
+      + "hl.config({ cursor = { no_warps = true, warp_on_change_workspace = 0 } }); "
+      + "hl.dispatch(hl.dsp.focus({ " + target + " })); "
+      + "hl.dispatch(hl.dsp.window.fullscreen({ mode = 'maximized', action = 'set', " + target + " })); "
+      + "hl.config({ cursor = { no_warps = nw, warp_on_change_workspace = ww } })"
+    root.bar.run("hyprctl repl " + Util.shellQuote(lua))
   }
 
   // A wheel notch moves one entry along the row, and a touchpad adds up its
