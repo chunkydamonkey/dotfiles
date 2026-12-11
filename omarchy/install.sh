@@ -153,7 +153,6 @@ if [ "$dry_run" -eq 0 ]; then
 fi
 link_one "$repo/omarchy/hypr/bindings.lua" "$HOME/.config/hypr/bindings.lua"
 link_one "$repo/omarchy/hypr/input.lua" "$HOME/.config/hypr/input.lua"
-link_one "$repo/omarchy/hypr/autostart.lua" "$HOME/.config/hypr/autostart.lua"
 
 say "== omarchy shell =="
 # Workspace buttons with an icon per window and an underline on the focused one.

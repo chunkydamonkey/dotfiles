@@ -185,8 +185,7 @@ dotfiles/
 │   ├── install.sh      # append bashrc snippet and git include
 │   ├── hypr/
 │   │   ├── bindings.lua  # → ~/.config/hypr/bindings.lua (vim focus/swap, recent Tab)
-│   │   ├── input.lua     # → ~/.config/hypr/input.lua (3-finger workspace swipe)
-│   │   └── autostart.lua # → ~/.config/hypr/autostart.lua (Tailscale tray icon)
+│   │   └── input.lua     # → ~/.config/hypr/input.lua (3-finger workspace swipe)
 │   └── shell/plugins/
 │       └── chuche.workspaces/  # → ~/.config/omarchy/plugins/ (app icons on workspaces)
 ├── ubuntu/
