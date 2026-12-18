@@ -31,6 +31,12 @@ o.bind("ALT + grave", "Full width", hl.dsp.window.fullscreen({ mode = "maximized
 -- through xdg-terminal-exec, which picks WezTerm.
 o.rebind("SUPER + CTRL + RETURN", "Herdr", "setsid uwsm-app -- foot herdr")
 
+-- Tag the herdr desktop app as a terminal, so SUPER + C / SUPER + V send
+-- CTRL + SHIFT + C / V (terminal.copy / terminal.paste) rather than CTRL + C /
+-- CTRL + V, which herdr-app binds to interrupt and image paste.
+-- Omarchy's terminal tag (default/hypr/apps/terminals.lua) doesn't match it.
+o.window("herdr-app", { tag = "+terminal" })
+
 -- Same as SUPER + SHIFT + arrows.
 o.bind("SUPER + SHIFT + H", "Swap window to the left", hl.dsp.window.swap({ direction = "l" }))
 o.bind("SUPER + SHIFT + J", "Swap window down", hl.dsp.window.swap({ direction = "d" }))
