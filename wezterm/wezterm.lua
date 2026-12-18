@@ -51,6 +51,12 @@ config.font_dirs = { wezterm.config_dir .. "/fonts" }
 
 -- ── Appearance (scaffolded from Kun Chen's config) ──────────────────────────
 config.color_scheme = "rose-pine-moon"
+-- WezTerm's built-in rose-pine-moon sets selection_bg to the background color
+-- (#232136), so highlighted text is invisible. Use Rosé Pine "highlight high".
+config.colors = {
+  selection_bg = "#56526e", -- highlight high
+  selection_fg = "#e0def4", -- text
+}
 config.font = wezterm.font("Hack Nerd Font") -- Hack ships Regular + Bold only
 config.font_size = 12.0
 config.max_fps = 120

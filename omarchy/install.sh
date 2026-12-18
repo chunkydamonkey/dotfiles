@@ -229,9 +229,28 @@ link_one "$repo/agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
 
 say "== wezterm =="
 link_one "$repo/wezterm" "$HOME/.config/wezterm"
+decstbm_src="$repo/wezterm/wezterm-decstbm-fix.c"
+decstbm_bin="$HOME/.local/bin/wezterm-decstbm-fix"
+if [ -f "$decstbm_src" ]; then
+  if [ -x "$decstbm_bin" ] && [ "$decstbm_bin" -nt "$decstbm_src" ]; then
+    say "ok    $decstbm_bin"
+  elif ! command -v cc >/dev/null 2>&1; then
+    say "warn  cc not found; skipping build of $decstbm_bin"
+  elif [ "$dry_run" -eq 1 ]; then
+    say "  DRY-RUN> cc -O2 -Wall -Wextra \"$decstbm_src\" -o \"$decstbm_bin\""
+  else
+    mkdir -p "$HOME/.local/bin"
+    cc -O2 -Wall -Wextra "$decstbm_src" -o "$decstbm_bin"
+    say "build $decstbm_bin"
+  fi
+fi
 if [ "$dry_run" -eq 0 ]; then
   mkdir -p "$HOME/.local/share/applications"
 fi
+if [ "$dry_run" -eq 0 ]; then
+  mkdir -p "$HOME/.local/bin"
+fi
+link_one "$repo/omarchy/wezterm-start" "$HOME/.local/bin/wezterm-start"
 link_one "$repo/omarchy/org.wezfurlong.wezterm.desktop" \
   "$HOME/.local/share/applications/org.wezfurlong.wezterm.desktop"
 desktop_id="org.wezfurlong.wezterm.desktop"
